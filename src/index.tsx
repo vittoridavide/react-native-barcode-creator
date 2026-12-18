@@ -2,18 +2,13 @@ import React from 'react';
 import type { ComponentType } from 'react';
 import type { ViewStyle } from 'react-native';
 import type { NativeProps } from './BarcodeCreatorNativeComponent';
+import { BarcodeFormat } from './formats';
+import type { BarcodeFormatValue } from './formats';
 
-export const BarcodeFormat = {
-  AZTEC: 'AZTEC',
-  CODE128: 'CODE_128',
-  PDF417: 'PDF_417',
-  QR: 'QR_CODE',
-  EAN13: 'EAN_13',
-  UPCA: 'UPC_A',
-} as const;
-
-export type BarcodeFormatValue =
-  (typeof BarcodeFormat)[keyof typeof BarcodeFormat];
+export { BarcodeFormat };
+export type { BarcodeFormatValue };
+export { toSVG } from './svg';
+export type { BarcodeMatrix, SvgOptions } from './svg';
 
 /** Numeric-only formats and their expected digit lengths. */
 const NUMERIC_FORMAT_RULES: Partial<
