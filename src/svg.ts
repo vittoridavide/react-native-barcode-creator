@@ -7,7 +7,7 @@ import type { BarcodeFormatValue } from './formats';
  *
  * This is what the native side hands back: the encoder's own output at its
  * natural resolution. It is deliberately *not* normalised — quiet zones and
- * cell heights vary by format and platform, and `toSVG` is responsible for
+ * cell heights vary by format and platform, and `matrixToSVG` is responsible for
  * reconciling that.
  */
 export type BarcodeMatrix = {
@@ -195,7 +195,7 @@ function escapeAttr(value: string): string {
  * The result is resolution independent, so it scales cleanly to any print or
  * large-format size.
  */
-export function toSVG(
+export function matrixToSVG(
   matrix: BarcodeMatrix,
   format: BarcodeFormatValue,
   options: SvgOptions = {}

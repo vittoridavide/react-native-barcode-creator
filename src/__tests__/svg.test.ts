@@ -1,5 +1,5 @@
 import { BarcodeFormat } from '../formats';
-import { toSVG } from '../svg';
+import { matrixToSVG } from '../svg';
 import type { BarcodeMatrix } from '../svg';
 
 /** Builds a matrix from an ASCII drawing, '#' dark and '.' light. */
@@ -20,9 +20,9 @@ function matrix(rows: string[]): BarcodeMatrix {
 const viewBox = (svg: string) => /viewBox="([^"]+)"/.exec(svg)?.[1];
 const pathData = (svg: string) => /<path d="([^"]*)"/.exec(svg)?.[1] ?? '';
 
-describe('toSVG', () => {
+describe('matrixToSVG', () => {
   it('emits a well-formed standalone document', () => {
-    const svg = toSVG(matrix(['#.', '.#']), BarcodeFormat.QR);
+    const svg = matrixToSVG(matrix(['#.', '.#']), BarcodeFormat.QR);
 
     expect(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"')).toBe(
       true
@@ -33,27 +33,31 @@ describe('toSVG', () => {
 
   it('applies the spec quiet zone for the format', () => {
     // QR requires 4 modules, so a 2x2 symbol becomes a 10x10 viewBox.
-    expect(viewBox(toSVG(matrix(['#.', '.#']), BarcodeFormat.QR))).toBe(
+    expect(viewBox(matrixToSVG(matrix(['#.', '.#']), BarcodeFormat.QR))).toBe(
       '0 0 10 10'
     );
     // Aztec requires 2.
-    expect(viewBox(toSVG(matrix(['#.', '.#']), BarcodeFormat.AZTEC))).toBe(
-      '0 0 6 6'
-    );
+    expect(
+      viewBox(matrixToSVG(matrix(['#.', '.#']), BarcodeFormat.AZTEC))
+    ).toBe('0 0 6 6');
   });
 
   it('honours an explicit quiet zone, including zero', () => {
     expect(
-      viewBox(toSVG(matrix(['#.', '.#']), BarcodeFormat.QR, { quietZone: 0 }))
+      viewBox(
+        matrixToSVG(matrix(['#.', '.#']), BarcodeFormat.QR, { quietZone: 0 })
+      )
     ).toBe('0 0 2 2');
     expect(
-      viewBox(toSVG(matrix(['#.', '.#']), BarcodeFormat.QR, { quietZone: 7 }))
+      viewBox(
+        matrixToSVG(matrix(['#.', '.#']), BarcodeFormat.QR, { quietZone: 7 })
+      )
     ).toBe('0 0 16 16');
   });
 
   it('rejects a negative quiet zone', () => {
     expect(() =>
-      toSVG(matrix(['#.', '.#']), BarcodeFormat.QR, { quietZone: -1 })
+      matrixToSVG(matrix(['#.', '.#']), BarcodeFormat.QR, { quietZone: -1 })
     ).toThrow(/quietZone/);
   });
 
@@ -63,13 +67,13 @@ describe('toSVG', () => {
     const bare = matrix(['#.', '.#']);
     const bordered = matrix(['....', '.#..', '..#.', '....']);
 
-    expect(toSVG(bare, BarcodeFormat.QR)).toBe(
-      toSVG(bordered, BarcodeFormat.QR)
+    expect(matrixToSVG(bare, BarcodeFormat.QR)).toBe(
+      matrixToSVG(bordered, BarcodeFormat.QR)
     );
   });
 
   it('merges horizontal runs into a single rectangle', () => {
-    const svg = toSVG(matrix(['####']), BarcodeFormat.QR, {
+    const svg = matrixToSVG(matrix(['####']), BarcodeFormat.QR, {
       quietZone: 0,
       barHeight: 1,
     });
@@ -77,14 +81,14 @@ describe('toSVG', () => {
   });
 
   it('merges a solid block vertically as well', () => {
-    const svg = toSVG(matrix(['##.', '##.', '..#']), BarcodeFormat.QR, {
+    const svg = matrixToSVG(matrix(['##.', '##.', '..#']), BarcodeFormat.QR, {
       quietZone: 0,
     });
     expect(pathData(svg)).toBe('M0 0h2v2h-2zM2 2h1v1h-1z');
   });
 
   it('never stretches a 2D symbol, even when every row happens to match', () => {
-    const svg = toSVG(matrix(['##', '##']), BarcodeFormat.QR, {
+    const svg = matrixToSVG(matrix(['##', '##']), BarcodeFormat.QR, {
       quietZone: 0,
       barHeight: 40,
     });
@@ -93,7 +97,7 @@ describe('toSVG', () => {
   });
 
   it('does not merge a run into a wider run below it', () => {
-    const svg = toSVG(matrix(['##.', '###']), BarcodeFormat.QR, {
+    const svg = matrixToSVG(matrix(['##.', '###']), BarcodeFormat.QR, {
       quietZone: 0,
     });
     // Two separate rectangles, never one that swallows the third cell.
@@ -105,8 +109,8 @@ describe('toSVG', () => {
     const tall = matrix(Array.from({ length: 32 }, () => '#.#'));
     const short = matrix(['#.#']);
 
-    const a = toSVG(tall, BarcodeFormat.CODE128, { barHeight: 10 });
-    const b = toSVG(short, BarcodeFormat.CODE128, { barHeight: 10 });
+    const a = matrixToSVG(tall, BarcodeFormat.CODE128, { barHeight: 10 });
+    const b = matrixToSVG(short, BarcodeFormat.CODE128, { barHeight: 10 });
 
     expect(a).toBe(b);
     // 3 modules wide + 10 quiet each side, 10 tall + 10 each side.
@@ -114,7 +118,7 @@ describe('toSVG', () => {
   });
 
   it('keeps vertical detail in 2D symbols', () => {
-    const svg = toSVG(matrix(['##', '.#']), BarcodeFormat.QR, {
+    const svg = matrixToSVG(matrix(['##', '.#']), BarcodeFormat.QR, {
       quietZone: 0,
       barHeight: 99,
     });
@@ -122,12 +126,14 @@ describe('toSVG', () => {
   });
 
   it('omits the backdrop when the background is none', () => {
-    const svg = toSVG(matrix(['#']), BarcodeFormat.QR, { background: 'none' });
+    const svg = matrixToSVG(matrix(['#']), BarcodeFormat.QR, {
+      background: 'none',
+    });
     expect(svg).not.toContain('<rect');
   });
 
   it('escapes colours and size attributes', () => {
-    const svg = toSVG(matrix(['#']), BarcodeFormat.QR, {
+    const svg = matrixToSVG(matrix(['#']), BarcodeFormat.QR, {
       foregroundColor: '"><script>',
       width: '100%',
     });
@@ -137,20 +143,20 @@ describe('toSVG', () => {
   });
 
   it('leaves size attributes off when unset, so the symbol stays fluid', () => {
-    const svg = toSVG(matrix(['#']), BarcodeFormat.QR);
+    const svg = matrixToSVG(matrix(['#']), BarcodeFormat.QR);
     expect(svg).not.toMatch(/<svg[^>]*\swidth=/);
     expect(svg).not.toMatch(/<svg[^>]*\sheight=/);
   });
 
   it('rejects a matrix whose data does not match its dimensions', () => {
     expect(() =>
-      toSVG({ width: 3, height: 3, data: '101' }, BarcodeFormat.QR)
+      matrixToSVG({ width: 3, height: 3, data: '101' }, BarcodeFormat.QR)
     ).toThrow(/does not match/);
   });
 
   it('rejects an entirely blank matrix', () => {
     expect(() =>
-      toSVG({ width: 2, height: 2, data: '0000' }, BarcodeFormat.QR)
+      matrixToSVG({ width: 2, height: 2, data: '0000' }, BarcodeFormat.QR)
     ).toThrow(/no dark modules/);
   });
 });
