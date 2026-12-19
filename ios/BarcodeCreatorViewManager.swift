@@ -70,6 +70,10 @@ public class BarcodeCreatorView: UIView {
     super.init(frame: frame)
     CIEANBarcodeGenerator.register()
     imageView.contentMode = .scaleToFill
+    // The symbol is generated at one pixel per module and then scaled up, so
+    // the default linear filter blurs every module edge. Barcodes want hard
+    // edges: soft ones cost scan reliability and are obvious at large sizes.
+    imageView.layer.magnificationFilter = .nearest
     addSubview(imageView)
   }
 
