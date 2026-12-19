@@ -15,17 +15,23 @@ alongside for old-architecture consumers.
 
 ```
 src/                       JS/TS surface (published as `source`/`react-native` entry)
-  index.tsx                Public API: BarcodeCreatorView, BarcodeFormat
+  index.tsx                Public API: BarcodeCreatorView, BarcodeFormat, SVG export
+  formats.ts               BarcodeFormat — its own module so svg.ts avoids a cycle
+  svg.ts                   matrixToSVG: module grid -> SVG. Pure, unit-tested.
   BarcodeCreatorNativeComponent.ts   codegenNativeComponent spec — the codegen source of truth
+  NativeBarcodeCreator.ts  TurboModule spec for getMatrix (export without a view)
 android/src/main/java/com/reactnativebarcodecreator/
   BarcodeCreatorViewManager.java     Fabric ViewManager (implements generated *ManagerInterface)
   BarcodeView.java                   AppCompatImageView, ZXing encoding, all rendering logic
+  BarcodeCreatorModule.java          TurboModule: getMatrix via ZXing BitMatrix
   BarcodeEncoder.java                BitMatrix -> Bitmap helper (adapted from ZXing)
   BarcodeCreatorPackage.java         ReactPackage registration
 ios/
   BarcodeCreatorViewManager.swift    BarcodeCreatorView (UIView) — CoreImage encoding, all logic
   BarcodeCreatorViewComponentView.mm Fabric component view, bridges C++ props -> Swift view
   BarcodeCreatorViewManager.m        Legacy Paper RCT_EXTERN_MODULE prop exports
+  BarcodeMatrixEncoder.swift         Shared format->CIFilter map + headless matrix extraction
+  BarcodeCreatorModule.mm            TurboModule: getMatrix, with an old-arch fallback
   CIFilters/CIEANBarcodeGenerator.swift  Custom CIFilter — CoreImage has no EAN/UPC generator
 example/                   Expo app used for manual testing (see caveats below)
 lib/                       Build output from react-native-builder-bob — never edit, gitignored
@@ -76,6 +82,35 @@ The two platforms use completely different encoders, so behaviour diverges in wa
 Coloring on iOS is done by rendering a template image and setting `tintColor`/`backgroundColor`;
 on Android the pixels are written directly into the `Bitmap`.
 
+## SVG export
+
+`getMatrix` returns the encoder's own output as a binary grid; `matrixToSVG`
+turns it into a document. The split is deliberate: the serialisation logic then
+exists once, in JS, where it is unit-tested, instead of twice in Swift and Java.
+
+It is a **TurboModule, not a view command**, so generating a code for print
+never requires mounting a view. `codegenConfig.type` is therefore `"all"`.
+
+What the native grids actually look like — measured, not assumed:
+
+| Format | iOS extent (CoreImage) | Note |
+|---|---|---|
+| QR | modules + **1**-module border | spec wants a 4-module quiet zone |
+| Aztec | modules + 2-module border | |
+| Code128 | no border, **32 rows** tall | `inputQuietSpace` is set to 0; spec wants 10 |
+| PDF417 | 2-module border, 3px per row | |
+
+So the platforms do **not** hand back a clean 1:1 module matrix, and neither
+gives a spec-compliant quiet zone. `matrixToSVG` trims whatever border it finds
+and applies a known one. Detecting the border empirically rather than
+hardcoding per-format constants is intentional — those constants drift across
+OS versions.
+
+1D symbols are stretched to `barHeight` because their native height carries no
+information. That is decided from the **format**, never by checking whether all
+rows match: some legitimate 2D symbols also have identical rows, and silently
+stretching one would corrupt it in a way that is hard to spot.
+
 ## Landmines
 
 - **`BarcodeEncoder.createBitmap` args look swapped and are correct.** The signature is
@@ -91,7 +126,15 @@ on Android the pixels are written directly into the `Bitmap`.
   the consuming app's `rootProject.ext` supplying `compileSdkVersion`/`minSdkVersion`/
   `targetSdkVersion`.
 - **The `.mm` file is wrapped in `#ifdef RCT_NEW_ARCH_ENABLED`.** Edits there are invisible on
-  old-architecture builds.
+  old-architecture builds. `BarcodeCreatorModule.mm` is split the same way: the real work lives
+  in `getMatrixImpl:` so the TurboModule and the legacy `RCT_EXPORT_METHOD` path share it.
+- **The native module is resolved lazily in `index.tsx`.** Its spec calls
+  `TurboModuleRegistry.getEnforcing`, which throws where the module is not registered — importing
+  it eagerly would make merely importing `BarcodeCreatorView` fail there. Same reason the view
+  component is lazily required.
+- **iOS sets `magnificationFilter = .nearest` on the image view.** The symbol is one pixel per
+  module scaled up twice, so the default linear filter softens every edge. Removing this brings
+  back blurred modules and the scan-reliability cost that goes with them.
 
 ## Example app caveats
 
@@ -120,8 +163,8 @@ work). It is **not** wired to the local source despite the root `workspaces: ["e
   false positives — the root `@react-native/eslint-config@0.72.2` predates the automatic JSX
   runtime that React 17+ uses. They are warnings, so lint exits 0. Silencing them means
   updating the shared ESLint config.
-- **`yarn test` runs one `it.todo` placeholder.** There is no real test coverage; treat a green
-  `yarn test` as "the toolchain works", not "the behaviour is verified".
+- **`yarn test` covers `src/svg.ts` and nothing else.** 16 tests for the SVG generator;
+  everything native is still verified by hand on a device or simulator.
 - **`yarn typecheck` runs against `tsconfig.build.json`, not `tsconfig.json`** — deliberately.
   The root config also pulls in `example/`, whose `@/*` aliases live in `example/tsconfig.json`
   and are invisible from the root, and whose `react-native@0.83.2` collides with the root's

@@ -74,6 +74,43 @@ import { BarcodeCreatorView, BarcodeFormat } from "react-native-barcode-creator"
 | `background` | `string` | | `#FFFFFF` | Background color (rgb/rgba). |
 | `foregroundColor` | `string` | | `#000000` | Foreground color (rgb/rgba). |
 
+## Vector output
+
+For print and large formats, export the code as SVG instead of rendering it.
+No view needs to be mounted.
+
+```jsx
+import { createBarcodeSVG, BarcodeFormat } from "react-native-barcode-creator";
+
+const svg = await createBarcodeSVG("4006381333931", BarcodeFormat.EAN13, {
+  foregroundColor: "#000000",
+  background: "none",
+});
+```
+
+The result is a standalone `<svg>` document — write it to a file, drop it into a
+PDF, or hand it to a renderer such as `react-native-svg`.
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `quietZone` | `number` | per format | Margin in modules. Defaults to what the symbology requires — 4 for QR, 10 for Code128 — which is **wider than the native encoders produce**. Undersized quiet zones are a common cause of printed codes that will not scan. |
+| `foregroundColor` | `string` | `#000000` | Any CSS color. |
+| `background` | `string` | `#FFFFFF` | Any CSS color, or `none` for transparent. |
+| `barHeight` | `number` | `40` | 1D formats only. These encode nothing vertically, so the encoder's own height is replaced by this. |
+| `width` / `height` | `number \| string` | — | Attributes on the root `<svg>`. Omitted by default, leaving it fluid. |
+
+Two lower-level entry points are exported for custom pipelines:
+
+```jsx
+import { getBarcodeMatrix, matrixToSVG } from "react-native-barcode-creator";
+
+// The symbol as a binary grid: '1' dark, '0' light, row-major.
+const matrix = await getBarcodeMatrix("hello", BarcodeFormat.QR);
+
+// Pure and synchronous — useful for PDF paths, canvas, or your own renderer.
+const svg = matrixToSVG(matrix, BarcodeFormat.QR, { quietZone: 4 });
+```
+
 ## Contributing
 
 See the [contributing guide](CONTRIBUTING.md).
