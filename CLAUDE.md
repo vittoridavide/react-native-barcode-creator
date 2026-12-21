@@ -93,15 +93,20 @@ never requires mounting a view. `codegenConfig.type` is therefore `"all"`.
 
 What the native grids actually look like — measured, not assumed:
 
-| Format | iOS extent (CoreImage) | Note |
-|---|---|---|
-| QR | modules + **1**-module border | spec wants a 4-module quiet zone |
-| Aztec | modules + 2-module border | |
-| Code128 | no border, **32 rows** tall | `inputQuietSpace` is set to 0; spec wants 10 |
-| PDF417 | 2-module border, 3px per row | |
+| Format | iOS extent (CoreImage) | Android extent (ZXing, `MARGIN 0`) | Note |
+|---|---|---|---|
+| QR | modules + **1**-module border | bare modules | spec wants a 4-module quiet zone |
+| Aztec | modules + 2-module border | bare modules | |
+| Code128 | no border, **32 rows** tall | no border, **1 row** | `inputQuietSpace` is set to 0; spec wants 10 |
+| EAN-13 / UPC-A | 95 modules, 32 rows | 95 modules, 1 row | |
+| PDF417 | 2-module border, 3px per row | no border, 4px per row | |
 
 So the platforms do **not** hand back a clean 1:1 module matrix, and neither
-gives a spec-compliant quiet zone. `matrixToSVG` trims whatever border it finds
+gives a spec-compliant quiet zone. After trimming, both platforms produce the
+same viewBox for every format except PDF417, and the same modules for Aztec and
+the 1D codes. QR differs in modules (ZXing defaults to a different
+error-correction level) and PDF417 in shape (different column choice); both
+are valid symbols, just not byte-identical across platforms. `matrixToSVG` trims whatever border it finds
 and applies a known one. Detecting the border empirically rather than
 hardcoding per-format constants is intentional — those constants drift across
 OS versions.
