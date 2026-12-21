@@ -1661,7 +1661,7 @@ PODS:
     - React-RCTFBReactNativeSpec
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
-  - react-native-barcode-creator (0.3.0-beta.0):
+  - react-native-barcode-creator (0.3.0):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2766,7 +2766,7 @@ SPEC CHECKSUMS:
   React-logger: 69811317123fe08dc34ed5837dc1d269c468cc8d
   React-Mapbuffer: 8f8cbeb5bedb521cce0897a71274e3a72b5236a1
   React-microtasksnativemodule: bef4a47c7efd42421de52201e6d76a73cf6c816e
-  react-native-barcode-creator: d5ab6054dcc0c99be8128d09cd72a635340fa5fb
+  react-native-barcode-creator: 981328ddd97583758b3c5d2762c27e961c761a4a
   react-native-safe-area-context: 37e680fc4cace3c0030ee46e8987d24f5d3bdab2
   React-NativeModulesApple: f9fa097fc24cec967b77bfc05f72d2ea7db05b87
   React-networking: 29a9ae1a2e6ce8bb19174cc47110b36ae7ffcbcd

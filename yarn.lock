@@ -14098,17 +14098,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-barcode-creator@npm:0.3.0-beta.0":
-  version: 0.3.0-beta.0
-  resolution: "react-native-barcode-creator@npm:0.3.0-beta.0"
-  peerDependencies:
-    react: "*"
-    react-native: "*"
-  checksum: 4caa303473a126bafb632754e89e2eaabdebe76b1111a87292ade761697afc9acc204fc3ebe39b49f255598b385c11ab2d4aa7af8fdbcd347377686338d182a5
-  languageName: node
-  linkType: hard
-
-"react-native-barcode-creator@workspace:.":
+"react-native-barcode-creator@0.3.0, react-native-barcode-creator@workspace:.":
   version: 0.0.0-use.local
   resolution: "react-native-barcode-creator@workspace:."
   dependencies:
@@ -14992,7 +14982,7 @@ __metadata:
     react: 19.2.0
     react-dom: 19.2.0
     react-native: 0.83.2
-    react-native-barcode-creator: 0.3.0-beta.0
+    react-native-barcode-creator: 0.3.0
     react-native-gesture-handler: ~2.30.0
     react-native-reanimated: 4.2.1
     react-native-safe-area-context: ~5.6.2
