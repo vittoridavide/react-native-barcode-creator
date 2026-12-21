@@ -2,7 +2,7 @@ PODS:
   - EXConstants (55.0.7):
     - ExpoModulesCore
   - EXJSONUtils (55.0.0)
-  - EXManifests (55.0.11):
+  - EXManifests (55.0.19):
     - ExpoModulesCore
   - Expo (55.0.6):
     - ExpoModulesCore
@@ -29,15 +29,15 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - expo-dev-client (55.0.18):
+  - expo-dev-client (55.0.37):
     - EXManifests
     - expo-dev-launcher
     - expo-dev-menu
     - expo-dev-menu-interface
     - EXUpdatesInterface
-  - expo-dev-launcher (55.0.19):
+  - expo-dev-launcher (55.0.38):
     - EXManifests
-    - expo-dev-launcher/Main (= 55.0.19)
+    - expo-dev-launcher/Main (= 55.0.38)
     - expo-dev-menu
     - expo-dev-menu-interface
     - ExpoModulesCore
@@ -66,7 +66,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - expo-dev-launcher/Main (55.0.19):
+  - expo-dev-launcher/Main (55.0.38):
     - EXManifests
     - expo-dev-launcher/Unsafe
     - expo-dev-menu
@@ -97,7 +97,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - expo-dev-launcher/Unsafe (55.0.19):
+  - expo-dev-launcher/Unsafe (55.0.38):
     - EXManifests
     - expo-dev-menu
     - expo-dev-menu-interface
@@ -127,8 +127,8 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - expo-dev-menu (55.0.16):
-    - expo-dev-menu/Main (= 55.0.16)
+  - expo-dev-menu (55.0.32):
+    - expo-dev-menu/Main (= 55.0.32)
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -150,8 +150,8 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - expo-dev-menu-interface (55.0.1)
-  - expo-dev-menu/Main (55.0.16):
+  - expo-dev-menu-interface (55.0.2)
+  - expo-dev-menu/Main (55.0.32):
     - EXManifests
     - expo-dev-menu-interface
     - ExpoModulesCore
@@ -179,17 +179,17 @@ PODS:
     - Yoga
   - ExpoAsset (55.0.8):
     - ExpoModulesCore
-  - ExpoDevice (55.0.9):
+  - ExpoDevice (55.0.19):
     - ExpoModulesCore
   - ExpoDomWebView (55.0.3):
     - ExpoModulesCore
-  - ExpoFileSystem (55.0.10):
+  - ExpoFileSystem (55.0.26):
     - ExpoModulesCore
   - ExpoFont (55.0.4):
     - ExpoModulesCore
-  - ExpoGlassEffect (55.0.8):
+  - ExpoGlassEffect (55.0.11):
     - ExpoModulesCore
-  - ExpoImage (55.0.6):
+  - ExpoImage (55.0.11):
     - ExpoModulesCore
     - libavif/libdav1d
     - SDWebImage (~> 5.21.0)
@@ -235,15 +235,17 @@ PODS:
   - ExpoRouter (55.0.5):
     - ExpoModulesCore
     - RNScreens
+  - ExpoSharing (55.0.25):
+    - ExpoModulesCore
   - ExpoSplashScreen (55.0.10):
     - ExpoModulesCore
   - ExpoSymbols (55.0.5):
     - ExpoModulesCore
-  - ExpoSystemUI (55.0.9):
+  - ExpoSystemUI (55.0.20):
     - ExpoModulesCore
   - ExpoWebBrowser (55.0.9):
     - ExpoModulesCore
-  - EXUpdatesInterface (55.1.3):
+  - EXUpdatesInterface (55.1.6):
     - ExpoModulesCore
   - FBLazyVector (0.83.2)
   - hermes-engine (0.14.1):
@@ -1659,7 +1661,7 @@ PODS:
     - React-RCTFBReactNativeSpec
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
-  - react-native-barcode-creator (0.2.0):
+  - react-native-barcode-creator (0.3.0-beta.0):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2134,7 +2136,7 @@ PODS:
     - React-utils (= 0.83.2)
     - ReactNativeDependencies
   - ReactNativeDependencies (0.83.2)
-  - RNGestureHandler (2.30.0):
+  - RNGestureHandler (2.30.1):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2383,6 +2385,7 @@ DEPENDENCIES:
   - ExpoModulesCore (from `../node_modules/expo-modules-core`)
   - ExpoModulesJSI (from `../node_modules/expo-modules-core`)
   - ExpoRouter (from `../node_modules/expo-router/ios`)
+  - ExpoSharing (from `../node_modules/expo-sharing/ios`)
   - ExpoSplashScreen (from `../node_modules/expo-splash-screen/ios`)
   - ExpoSymbols (from `../node_modules/expo-symbols/ios`)
   - ExpoSystemUI (from `../node_modules/expo-system-ui/ios`)
@@ -2522,6 +2525,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/expo-modules-core"
   ExpoRouter:
     :path: "../node_modules/expo-router/ios"
+  ExpoSharing:
+    :path: "../node_modules/expo-sharing/ios"
   ExpoSplashScreen:
     :path: "../node_modules/expo-splash-screen/ios"
   ExpoSymbols:
@@ -2695,30 +2700,31 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   EXConstants: b3c63be5f8648e4ab8e6ff5099b62f629247f969
   EXJSONUtils: 0080c14b673cfa9a6be5e3fe429768ffe3d42dfb
-  EXManifests: 46a2c1d8b795315028a17cd60b2e939d1e6bb086
+  EXManifests: 005bd5690cd2859db6da3b9f33983577add13155
   Expo: 9a502b466698a5e33c0ba6b749ef50d7f8a02477
-  expo-dev-client: 42712def9a4b28d5159d49627109a620eebf9d25
-  expo-dev-launcher: f80749c4428bf747cae886f77ecad2b571a935ae
-  expo-dev-menu: 8bbb103f33cf988acc637d5bea5a31e16b2d9a5f
-  expo-dev-menu-interface: bf6f816d29b45bec038080790963c635e8d588c2
+  expo-dev-client: e007f426b184dc3d596c4c57bfa68c16b53028ef
+  expo-dev-launcher: bc0a0d8664f481b552577bbfdc7204269bec6db1
+  expo-dev-menu: 70a3511e823cd348e8ff9a4432f14f3a2558d794
+  expo-dev-menu-interface: 833795f4c98a674d36cbc12b11b21756c38e01e8
   ExpoAsset: bdc7bc21fe25d197c3aa7547e14c12c42087d9c9
-  ExpoDevice: 8fb20656b96e38f8928cd069210a1aad0c759ac3
+  ExpoDevice: a574891cc954723e53062a2d69ec55f6d8196641
   ExpoDomWebView: f101fb3db4b6eec4163fca51f7507189b7e48661
-  ExpoFileSystem: e1a42d7f69f7faae33f4d7d01708f7861f7bd757
+  ExpoFileSystem: bdb067c7739d9f7405227154a7280e2d6653bbc8
   ExpoFont: 1aa465cf9f8ac6b670405becba8b15473581b2dd
-  ExpoGlassEffect: 42361543f2c0c383df0cb779e3cd2496b47a585e
-  ExpoImage: 53ab717157f29bb5139f9f75b259f93f784b6847
+  ExpoGlassEffect: 2dedac2fe817f9b02d0dad29ce0aef7afebc5cd4
+  ExpoImage: 5854bd51edd7c0a775755473598f9daeb3fde4e3
   ExpoKeepAwake: 7f3b28c361c37389b18841bb52a58003b39fcb33
   ExpoLinking: 88ba36a28c83525e564b8229e02d451347accb70
   ExpoLogBox: 89b634d5a8a64c4a6a7caad8f9985a28463c7002
   ExpoModulesCore: 261e10ce5a14a92ba70bba45fb560a60ed1ff3dc
   ExpoModulesJSI: 46dab6c6d9e181bf94757367a0d569bfc7fffd99
   ExpoRouter: 5b4f8428745799125d02d66896b7e6e680e077c6
+  ExpoSharing: 5815b9ca5edf0d200adf2a9d9e703de2bf3aec08
   ExpoSplashScreen: 6452aefb424acc76347d62482caef9b4e613e59e
   ExpoSymbols: 3d67a96643245a5d933ce7fbf535f95eb541f617
-  ExpoSystemUI: ae936ff8f78ca3d6c13884704beb7705fe26d136
+  ExpoSystemUI: e64c0e662ddf324a1a5e9bbd8752d00cd8a485ea
   ExpoWebBrowser: f13a6e46e44049bbb8ce49ff8aaa4d819c87d1fe
-  EXUpdatesInterface: d48f288b92900bd95a27c6cf92a7b9aff826d49a
+  EXUpdatesInterface: 4c11f4d1594526258f14d09817dc407acbf24e3b
   FBLazyVector: 32e9ed0301d0fcbc1b2b341dd7fcbf291f51eb83
   hermes-engine: f82fea29d3528e38494696f479f08a2ec4f609a7
   libavif: 5f8e715bea24debec477006f21ef9e95432e254d
@@ -2760,7 +2766,7 @@ SPEC CHECKSUMS:
   React-logger: 69811317123fe08dc34ed5837dc1d269c468cc8d
   React-Mapbuffer: 8f8cbeb5bedb521cce0897a71274e3a72b5236a1
   React-microtasksnativemodule: bef4a47c7efd42421de52201e6d76a73cf6c816e
-  react-native-barcode-creator: 9e1b54ba441360b3bae48e33182a4a2f57996221
+  react-native-barcode-creator: d5ab6054dcc0c99be8128d09cd72a635340fa5fb
   react-native-safe-area-context: 37e680fc4cace3c0030ee46e8987d24f5d3bdab2
   React-NativeModulesApple: f9fa097fc24cec967b77bfc05f72d2ea7db05b87
   React-networking: 29a9ae1a2e6ce8bb19174cc47110b36ae7ffcbcd
@@ -2796,7 +2802,7 @@ SPEC CHECKSUMS:
   ReactCodegen: e67cb698a2107da1da9efa55174861d724666a3e
   ReactCommon: 8868269b67561136a7970be188b40738135af077
   ReactNativeDependencies: c2223c728a2039d2b8e7d183a02f4d56e19292bc
-  RNGestureHandler: 5494787ce29288a8941fa825663f2b1fa0a5aaf1
+  RNGestureHandler: 0ea8153746a92b3744d4eaadade647debedf646e
   RNReanimated: 86e5991396f1aa514db90d6c79d4c3e37a37bb10
   RNScreens: 02e62f995ceb94ea465864b3bf4d4767b87f0362
   RNWorklets: 0e736f568c3c61cb3326cdcda767c4daee56a8a9

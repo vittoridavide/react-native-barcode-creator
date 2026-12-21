@@ -70,6 +70,10 @@ public class BarcodeCreatorView: UIView {
     super.init(frame: frame)
     CIEANBarcodeGenerator.register()
     imageView.contentMode = .scaleToFill
+    // The symbol is generated at one pixel per module and then scaled up, so
+    // the default linear filter blurs every module edge. Barcodes want hard
+    // edges: soft ones cost scan reliability and are obvious at large sizes.
+    imageView.layer.magnificationFilter = .nearest
     addSubview(imageView)
   }
 
@@ -118,20 +122,9 @@ public class BarcodeCreatorView: UIView {
   }
 
   private func nativeFormat(for format: String) -> String {
-    switch format.uppercased() {
-    case "AZTEC":
-      return "CIAztecCodeGenerator"
-    case "CODE_128":
-      return "CICode128BarcodeGenerator"
-    case "PDF_417":
-      return "CIPDF417BarcodeGenerator"
-    case "EAN_13", "UPC_A":
-      return "CIEANBarcodeGenerator"
-    case "QR_CODE":
-      fallthrough
-    default:
-      return "CIQRCodeGenerator"
-    }
+    // Shared with the export path so the view and `getMatrix` can never
+    // disagree about which filter a format maps to.
+    BarcodeMatrixEncoder.filterName(for: format)
   }
 
   func generateCode() {

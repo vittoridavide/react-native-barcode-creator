@@ -173,7 +173,7 @@
   },
   "codegenConfig": {
     "name": "RNBarcodeCreatorSpec",
-    "type": "components",
+    "type": "all",
     "jsSrcsDir": "src",
     "android": {
       "javaPackageName": "com.reactnativebarcodecreator"

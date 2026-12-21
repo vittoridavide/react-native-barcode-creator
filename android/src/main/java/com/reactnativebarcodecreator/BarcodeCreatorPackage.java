@@ -10,7 +10,7 @@ import java.util.List;
 public class BarcodeCreatorPackage implements ReactPackage {
   @Override
   public List<NativeModule> createNativeModules(ReactApplicationContext reactContext) {
-    return Collections.emptyList();
+    return Collections.<NativeModule>singletonList(new BarcodeCreatorModule(reactContext));
   }
 
   @Override

@@ -2,18 +2,71 @@ import React from 'react';
 import type { ComponentType } from 'react';
 import type { ViewStyle } from 'react-native';
 import type { NativeProps } from './BarcodeCreatorNativeComponent';
+import { BarcodeFormat } from './formats';
+import type { BarcodeFormatValue } from './formats';
+import type { Spec as NativeBarcodeCreatorSpec } from './NativeBarcodeCreator';
+import { matrixToSVG } from './svg';
+import type { BarcodeMatrix, SvgOptions } from './svg';
 
-export const BarcodeFormat = {
-  AZTEC: 'AZTEC',
-  CODE128: 'CODE_128',
-  PDF417: 'PDF_417',
-  QR: 'QR_CODE',
-  EAN13: 'EAN_13',
-  UPCA: 'UPC_A',
-} as const;
+export { BarcodeFormat };
+export type { BarcodeFormatValue };
+export { matrixToSVG } from './svg';
+export type { BarcodeMatrix, SvgOptions } from './svg';
 
-export type BarcodeFormatValue =
-  (typeof BarcodeFormat)[keyof typeof BarcodeFormat];
+let nativeModule: NativeBarcodeCreatorSpec | null = null;
+
+/**
+ * Resolved lazily rather than at import time: the spec calls
+ * `TurboModuleRegistry.getEnforcing`, which throws where the module is not
+ * registered. Loading it eagerly would make merely importing
+ * `BarcodeCreatorView` fail in those environments.
+ */
+const getNativeModule = (): NativeBarcodeCreatorSpec => {
+  if (nativeModule != null) {
+    return nativeModule;
+  }
+  const module = require('./NativeBarcodeCreator') as
+    | NativeBarcodeCreatorSpec
+    | { default?: NativeBarcodeCreatorSpec };
+  const resolved = (
+    typeof module === 'object' && module != null && 'default' in module
+      ? module.default
+      : module
+  ) as NativeBarcodeCreatorSpec | undefined;
+
+  if (resolved == null) {
+    throw new Error(
+      'react-native-barcode-creator failed to load its native module. Rebuild the app after installing or upgrading the package.'
+    );
+  }
+  nativeModule = resolved;
+  return resolved;
+};
+
+/**
+ * Encodes `value` natively and returns the symbol as a binary grid.
+ *
+ * Does not require a mounted view — useful when generating codes for print
+ * or export rather than display.
+ */
+export function getBarcodeMatrix(
+  value: string,
+  format: BarcodeFormatValue
+): Promise<BarcodeMatrix> {
+  return getNativeModule().getMatrix(value, format);
+}
+
+/**
+ * Encodes `value` natively and returns it as a standalone SVG document,
+ * which scales cleanly to any print or large-format size.
+ */
+export async function createBarcodeSVG(
+  value: string,
+  format: BarcodeFormatValue,
+  options?: SvgOptions
+): Promise<string> {
+  return matrixToSVG(await getBarcodeMatrix(value, format), format, options);
+}
 
 /** Numeric-only formats and their expected digit lengths. */
 const NUMERIC_FORMAT_RULES: Partial<
