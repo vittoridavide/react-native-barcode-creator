@@ -147,12 +147,17 @@ stretching one would corrupt it in a way that is hard to spot.
 work). It is **not** wired to the local source despite the root `workspaces: ["example"]`:
 
 - it has its own `yarn.lock`, `.yarnrc.yml`, and a nested `.git`;
-- it depends on `react-native-barcode-creator@0.2.0-beta.0` — an exact range that the local
-  workspace's `0.2.0` does not satisfy — so Yarn resolves it **from npm** rather than linking the
-  workspace. `example/node_modules/react-native-barcode-creator` is a real published copy, not a
-  symlink, and local `src/`/native changes do not appear there. To test changes, point the
-  dependency at the workspace (`workspace:*` or `file:..`) and re-run `npx expo prebuild` /
-  `pod install`;
+- it pins an exact published version (currently `0.3.0`). Installed from inside `example/`, that
+  comes **from npm**: `example/node_modules/react-native-barcode-creator` is a real published
+  copy, not a symlink, and local `src/`/native changes do not appear there;
+- **a root `yarn install` breaks the example's install** whenever the pin equals the root
+  package's version: the root lockfile then links the workspace and removes the example's copy.
+  Run `yarn install` inside `example/` afterwards — and before any `pod install`, which otherwise
+  silently drops the pod from `Podfile.lock`;
+- to test unreleased changes, `npm pack` the root and point the example at the tarball
+  (`file:/abs/path.tgz`), then `pod install` and rebuild. That exercises exactly what npm would
+  ship. Linking the workspace (`workspace:*`, `portal:..`) does not produce a resolvable package
+  here;
 - the root `yarn example` script targets workspace `react-native-barcode-creator-example`, but
   the app's package name is `rnbc-app-55`, so that script does not resolve. Run commands from
   inside `example/` (`npx expo run:ios`, `npx expo run:android`).
@@ -164,7 +169,7 @@ work). It is **not** wired to the local source despite the root `workspaces: ["e
 
 `yarn typecheck`, `yarn lint`, `yarn test`, and `yarn prepare` all pass. Keep them that way.
 
-- **`yarn lint` still emits 35 warnings, all in `example/`.** 34 are `react/react-in-jsx-scope`
+- **`yarn lint` still emits 24 warnings, all in `example/`.** Most are `react/react-in-jsx-scope`
   false positives — the root `@react-native/eslint-config@0.72.2` predates the automatic JSX
   runtime that React 17+ uses. They are warnings, so lint exits 0. Silencing them means
   updating the shared ESLint config.
