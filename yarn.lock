@@ -16,6 +16,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@babel/code-frame@npm:~7.10.4":
+  version: 7.10.4
+  resolution: "@babel/code-frame@npm:7.10.4"
+  dependencies:
+    "@babel/highlight": ^7.10.4
+  checksum: feb4543c8a509fe30f0f6e8d7aa84f82b41148b963b826cd330e34986f649a85cb63b2f13dd4effdf434ac555d16f14940b8ea5f4433297c2f5ff85486ded019
+  languageName: node
+  linkType: hard
+
 "@babel/compat-data@npm:^7.20.5, @babel/compat-data@npm:^7.28.6, @babel/compat-data@npm:^7.29.0":
   version: 7.29.0
   resolution: "@babel/compat-data@npm:7.29.0"
@@ -248,6 +257,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@babel/helper-validator-identifier@npm:^7.25.9":
+  version: 7.29.20
+  resolution: "@babel/helper-validator-identifier@npm:7.29.20"
+  checksum: f51da3e0705b266faf9bcdaa1287e67375e24f698f31ffeea34d4d0f2df8ada58d6daf99f399ca29bb34be03414031ab9822630796e96470499c34a22d20bfa3
+  languageName: node
+  linkType: hard
+
 "@babel/helper-validator-identifier@npm:^7.28.5":
   version: 7.28.5
   resolution: "@babel/helper-validator-identifier@npm:7.28.5"
@@ -280,6 +296,18 @@ __metadata:
     "@babel/template": ^7.28.6
     "@babel/types": ^7.29.0
   checksum: 2c8ce711a639ef334539d3bd48977f57493f71af99e13d3f685fe47b3bc32aa83dbc1380688e19d5df924d958f8f29072f3dcff8110257ba6399524907287189
+  languageName: node
+  linkType: hard
+
+"@babel/highlight@npm:^7.10.4":
+  version: 7.25.9
+  resolution: "@babel/highlight@npm:7.25.9"
+  dependencies:
+    "@babel/helper-validator-identifier": ^7.25.9
+    chalk: ^2.4.2
+    js-tokens: ^4.0.0
+    picocolors: ^1.0.0
+  checksum: a6e0ac0a1c4bef7401915ca3442ab2b7ae4adf360262ca96b91396bfb9578abb28c316abf5e34460b780696db833b550238d9256bdaca60fade4ba7a67645064
   languageName: node
   linkType: hard
 
@@ -2057,6 +2085,27 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@expo/config-plugins@npm:^55.0.12":
+  version: 55.0.12
+  resolution: "@expo/config-plugins@npm:55.0.12"
+  dependencies:
+    "@expo/config-types": ^55.0.6
+    "@expo/json-file": ~10.0.15
+    "@expo/plist": ^0.5.4
+    "@expo/sdk-runtime-versions": ^1.0.0
+    chalk: ^4.1.2
+    debug: ^4.3.5
+    getenv: ^2.0.0
+    glob: ^13.0.0
+    resolve-from: ^5.0.0
+    semver: ^7.5.4
+    slugify: ^1.6.6
+    xcode: ^4.0.0
+    xml2js: 0.6.0
+  checksum: 8d7188b868914c40ae74e197ce1af6261fdafbd17535c28a5ae4dc84a6e82136b43eaf126ae3ffa5cf3ae468c44758ea05470e7015ed628a563507436acdde6b
+  languageName: node
+  linkType: hard
+
 "@expo/config-plugins@npm:~55.0.6":
   version: 55.0.6
   resolution: "@expo/config-plugins@npm:55.0.6"
@@ -2082,6 +2131,13 @@ __metadata:
   version: 55.0.5
   resolution: "@expo/config-types@npm:55.0.5"
   checksum: 006c8d822c0f98c0808cc3bcc74a5a97ab94f3447a20a2629af23e2009ca1650e886e5252d9cb012a57cc546fc58de14e4bb450e6cfaefde12db23caad028a92
+  languageName: node
+  linkType: hard
+
+"@expo/config-types@npm:^55.0.6":
+  version: 55.0.6
+  resolution: "@expo/config-types@npm:55.0.6"
+  checksum: 06a41af43f000f041f267ed573c67967d77ec535e3ded8576cd289e68d44e05e02768d8ca6a28737b7ea6905f964879c030fe915f2201477fd9908d06f9abe3d
   languageName: node
   linkType: hard
 
@@ -2196,6 +2252,16 @@ __metadata:
     "@babel/code-frame": ^7.20.0
     json5: ^2.2.3
   checksum: dedf99415477c63efa37f5af923033a363e3ecf539831701d0d111a316db7fea6c210d4b3cb1e4e854ce5dfd40f02c3c1156acab38288e78e35555a12a06c1de
+  languageName: node
+  linkType: hard
+
+"@expo/json-file@npm:~10.0.15":
+  version: 10.0.16
+  resolution: "@expo/json-file@npm:10.0.16"
+  dependencies:
+    "@babel/code-frame": ~7.10.4
+    json5: ^2.2.3
+  checksum: d51baaa1427f399a90340a1780d6138e986c5fca2cec06b06b008fc85348ea731b5baa207f08bd12bc2198af57f7541286b4250a9bb62296899c6a619a3b4889
   languageName: node
   linkType: hard
 
@@ -2331,6 +2397,17 @@ __metadata:
     base64-js: ^1.5.1
     xmlbuilder: ^15.1.1
   checksum: 30c06ee9a1375df1d85ef7608c0b15444d6a084330a9769c02bf66e9ed7b79867753a888f1cd80c61867ad09d7c1b34d3ef9e3839a62536ae07a58bc95de5c6b
+  languageName: node
+  linkType: hard
+
+"@expo/plist@npm:^0.5.4":
+  version: 0.5.4
+  resolution: "@expo/plist@npm:0.5.4"
+  dependencies:
+    "@xmldom/xmldom": ^0.8.8
+    base64-js: ^1.5.1
+    xmlbuilder: ^15.1.1
+  checksum: a69aa6a16eadc5d2536788aa13f794a1e18035b2c2bde714c35c6035b233aaee0997aa95683f9547b2f9bcdc00af85ed938d7ee3c3df5157220ceb6061549b2e
   languageName: node
   linkType: hard
 
@@ -7960,6 +8037,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"expo-file-system@npm:~55.0.26":
+  version: 55.0.26
+  resolution: "expo-file-system@npm:55.0.26"
+  peerDependencies:
+    expo: "*"
+    react-native: "*"
+  checksum: 89f826c3a2a6e5e2eec2132568728fa292fe108b1bb60c819ce28bfb54f7e2e3482a227098402bc163fc342182a1742092cd1f0a61706069ab7946104f33d0b0
+  languageName: node
+  linkType: hard
+
 "expo-font@npm:~55.0.4":
   version: 55.0.4
   resolution: "expo-font@npm:55.0.4"
@@ -8166,6 +8253,21 @@ __metadata:
   version: 55.0.6
   resolution: "expo-server@npm:55.0.6"
   checksum: 0676127a104977a4549233e34c3c4f97e62be53aa05e72a95cb2da3b3d0c8dc0c49bbfc1cb3ddf4d89d157ccbb7adb4606623122e9f455d982fb9810d113603f
+  languageName: node
+  linkType: hard
+
+"expo-sharing@npm:~55.0.25":
+  version: 55.0.25
+  resolution: "expo-sharing@npm:55.0.25"
+  dependencies:
+    "@expo/config-plugins": ^55.0.12
+    "@expo/config-types": ^55.0.6
+    "@expo/plist": ^0.5.4
+  peerDependencies:
+    expo: "*"
+    react: "*"
+    react-native: "*"
+  checksum: 69eaefe28b584e64d8f88c7fecad051253ecbf635a48097c70f8a98b955d39e6da2dd5e765b6c2cc67e5530f205e5f23c98266825c74b9b44cf1b9bf3e2ecf8a
   languageName: node
   linkType: hard
 
@@ -13521,7 +13623,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"picocolors@npm:^1.1.1":
+"picocolors@npm:^1.0.0, picocolors@npm:^1.1.1":
   version: 1.1.1
   resolution: "picocolors@npm:1.1.1"
   checksum: e1cf46bf84886c79055fdfa9dcb3e4711ad259949e3565154b004b260cd356c5d54b31a1437ce9782624bf766272fe6b0154f5f0c744fb7af5d454d2b60db045
@@ -13996,13 +14098,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-barcode-creator@npm:0.2.0-beta.0":
-  version: 0.2.0-beta.0
-  resolution: "react-native-barcode-creator@npm:0.2.0-beta.0"
+"react-native-barcode-creator@npm:0.3.0-beta.0":
+  version: 0.3.0-beta.0
+  resolution: "react-native-barcode-creator@npm:0.3.0-beta.0"
   peerDependencies:
     react: "*"
     react-native: "*"
-  checksum: 98d3be46d138a25612f56fdf1eec4b039925d6be8b252673538c7be8a95a2160bc3e910493e4e1ec209ab2e0bd080a93c90e0466b06da2a77048a8c57a71344a
+  checksum: 4caa303473a126bafb632754e89e2eaabdebe76b1111a87292ade761697afc9acc204fc3ebe39b49f255598b385c11ab2d4aa7af8fdbcd347377686338d182a5
   languageName: node
   linkType: hard
 
@@ -14875,11 +14977,13 @@ __metadata:
     expo-constants: ~55.0.7
     expo-dev-client: ~55.0.16
     expo-device: ~55.0.9
+    expo-file-system: ~55.0.26
     expo-font: ~55.0.4
     expo-glass-effect: ~55.0.8
     expo-image: ~55.0.6
     expo-linking: ~55.0.7
     expo-router: ~55.0.5
+    expo-sharing: ~55.0.25
     expo-splash-screen: ~55.0.10
     expo-status-bar: ~55.0.4
     expo-symbols: ~55.0.5
@@ -14888,7 +14992,7 @@ __metadata:
     react: 19.2.0
     react-dom: 19.2.0
     react-native: 0.83.2
-    react-native-barcode-creator: 0.2.0-beta.0
+    react-native-barcode-creator: 0.3.0-beta.0
     react-native-gesture-handler: ~2.30.0
     react-native-reanimated: 4.2.1
     react-native-safe-area-context: ~5.6.2
@@ -15317,7 +15421,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"simple-plist@npm:^1.1.0":
+"simple-plist@npm:^1.1.0, simple-plist@npm:^1.3.1":
   version: 1.4.0
   resolution: "simple-plist@npm:1.4.0"
   dependencies:
@@ -17010,6 +17114,15 @@ __metadata:
     simple-plist: ^1.1.0
     uuid: ^7.0.3
   checksum: 908ff85851f81aec6e36ca24427db092e1cc068f052716e14de5e762196858039efabbe053a1abe8920184622501049e74a93618e8692b982f7604a9847db108
+  languageName: node
+  linkType: hard
+
+"xcode@npm:^4.0.0":
+  version: 4.0.0
+  resolution: "xcode@npm:4.0.0"
+  dependencies:
+    simple-plist: ^1.3.1
+  checksum: 798c388d5300e6a756b8927d0ac51a6d1cb780626c783eac454e0f5572af4d98eb97b9da8234c56e4f9cef73a14fcabed8435d13c3e7240864a98ee1bb8d6ae5
   languageName: node
   linkType: hard
 
